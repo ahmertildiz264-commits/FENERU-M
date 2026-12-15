@@ -65,14 +65,14 @@ Kategoriler 1---N ImzaGunleri
 │   ├── 14_FeneriumViewSP_Zenginlestirme.sql
 │   ├── 15_FeneriumGercekciVeriSeti.sql
 │   └── 16_FeneriumSiparisVeriSeti.sql
-├── fnrium/
-│   ├── fnrium.sln
-│   └── fnrium/
+├── Final_Proje/
+│   ├── Final_Proje.sln
+│   └── Final_Proje/
 │       ├── App.config
 │       ├── Db.cs
 │       ├── MainForm.cs
 │       ├── Program.cs
-│       └── fnrium.csproj
+│       └── Final_Proje.csproj
 └── README.md
 ```
 
@@ -100,15 +100,15 @@ Kategoriler 1---N ImzaGunleri
 
 ### 2) Otomasyonu çalıştırma (C# / Visual Studio)
 
-1. `fnrium/fnrium.sln` dosyasını Visual Studio ile aç.
-2. `App.config` içindeki bağlantı cümlesi istek üzerine `localhost\SQLEXPRESS` olarak ayarlı:
+1. `Final_Proje/Final_Proje.sln` dosyasını Visual Studio ile aç.
+2. `App.config` içinde iki bağlantı cümlesi var; önce `localhost`, çalışmazsa `localhost\SQLEXPRESS` otomatik denenir:
 
 ```xml
-connectionString="Data Source=localhost\SQLEXPRESS;Initial Catalog=FeneriumDB;Integrated Security=True;TrustServerCertificate=True"
+connectionString="Data Source=localhost;Initial Catalog=FeneriumDB;Integrated Security=True;TrustServerCertificate=True"
 ```
 
 - Windows Authentication kullanılır, şifre yok.
-- Kendi makinenizde instance adı farklıysa (ör. varsayılan instance `localhost` / `.`) sadece `Data Source` kısmını değiştirmeniz yeterli.
+- Kendi makinenizde instance adı farklıysa sadece `Data Source` kısmını değiştirmeniz yeterli.
 
 3. `Start` diyerek projeyi çalıştır.
 
