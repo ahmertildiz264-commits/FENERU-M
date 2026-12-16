@@ -682,7 +682,7 @@ namespace Final_Proje
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Ekleme Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "Eklenemedi.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -691,7 +691,7 @@ namespace Final_Proje
                 int id;
                 if (!int.TryParse(AlanOku(_idKolon), out id))
                 {
-                    MessageBox.Show("Önce listeden bir kayıt seç.", "Uyarı");
+                    MessageBox.Show("Listeden bir kayıt seç.", "Uyarı");
                     return;
                 }
                 SqlParameter[] parameters = ParametreleriTopla();
@@ -703,11 +703,11 @@ namespace Final_Proje
                     _db.Execute(_guncelleSp, tumu.ToArray());
                     ListeyiYenile();
                     _veriDegisti();
-                    MessageBox.Show("Kayıt güncellendi.", "Bilgi");
+                    MessageBox.Show("Başarılı.", "Bilgi");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Güncelleme Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "Hata: Güncelleme", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -716,10 +716,10 @@ namespace Final_Proje
                 int id;
                 if (!int.TryParse(AlanOku(_idKolon), out id))
                 {
-                    MessageBox.Show("Önce listeden bir kayıt seç.", "Uyarı");
+                    MessageBox.Show("Listeden kayıt seçin.", "Uyarı");
                     return;
                 }
-                if (MessageBox.Show("Seçili kayıt silinsin mi?", "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                if (MessageBox.Show("Seçilen kayıt silinsin mi?", "Onay", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 try
                 {
                     _db.Execute(_silSp, new SqlParameter("@" + _idKolon, id));
@@ -730,7 +730,7 @@ namespace Final_Proje
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Silme Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "Hata: Silinemedi.", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
