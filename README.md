@@ -48,23 +48,6 @@ Kategoriler 1---N ImzaGunleri
 
 ```
 .
-├── sql/
-│   ├── 01_Tablolar.sql
-│   ├── 02_Indexler.sql
-│   ├── 03_StoredProcedures.sql
-│   ├── 04_Viewlar.sql
-│   ├── 05_Triggerlar.sql
-│   ├── 06_OzelSorgular.sql
-│   ├── 07_OrnekVeriler.sql
-│   ├── 08_RaporStoredProcedures.sql
-│   ├── 09_ImzaGunleri.sql
-│   ├── 10_ImzaGunleri_SP.sql
-│   ├── 11_ImzaGunleri_ViewRapor.sql
-│   ├── 12_FeneriumZenginlestirme_Kolonlar.sql
-│   ├── 13_FeneriumOrnekVeriZenginlestirme.sql (eski örnek veri)
-│   ├── 14_FeneriumViewSP_Zenginlestirme.sql
-│   ├── 15_FeneriumGercekciVeriSeti.sql
-│   └── 16_FeneriumSiparisVeriSeti.sql
 ├── Final_Proje/
 │   ├── Final_Proje.sln
 │   └── Final_Proje/
@@ -78,25 +61,13 @@ Kategoriler 1---N ImzaGunleri
 
 ## Kurulum (Adım Adım)
 
-### 1) Veritabanını oluşturma (MSSQL / SSMS)
+### 1) Veritabanı (MSSQL / SSMS)
 
-1. SQL Server Management Studio'yu aç.
-2. `sql` klasöründeki scriptleri **sırayla** çalıştır:
-   1. `01_Tablolar.sql`
-   2. `02_Indexler.sql`
-   3. `03_StoredProcedures.sql`
-   4. `04_Viewlar.sql`
-   5. `05_Triggerlar.sql`
-   6. `08_RaporStoredProcedures.sql`
-   7. `09_ImzaGunleri.sql` / `10_ImzaGunleri_SP.sql` / `11_ImzaGunleri_ViewRapor.sql`
-   8. `12_FeneriumZenginlestirme_Kolonlar.sql`
-   9. `14_FeneriumViewSP_Zenginlestirme.sql`
-   10. `15_FeneriumGercekciVeriSeti.sql` (önerilen: mantıklı Fenerium verisiyle tabloları doldurur)
-   11. `16_FeneriumSiparisVeriSeti.sql` (önerilen: sipariş/detay/ödeme verileri; trigger'lar stok ve toplamı günceller)
-3. `13_FeneriumOrnekVeriZenginlestirme.sql` ve `07_OrnekVeriler.sql` eski/opsiyonel örnek verilerdir; 15-16 çalıştırılırsa gerek yok.
-4. İstersen `06_OzelSorgular.sql` dosyasını açıp rapor sorgularını tek tek çalıştırabilirsin.
+`FeneriumDB` veritabanı SQL Server üzerinde oluşturulmuştur:
 
-> Scriptler `FeneriumDB` adında veritabanı oluşturur.
+- 9 ilişkili tablo, 36 CRUD stored procedure, 10 view, 4 trigger ve index tanımları mevcuttur.
+- Tablolar gerçekçi Fenerium verileriyle doldurulmuştur (22 ürün, 10 müşteri, 6 personel, 12 sipariş, 4 imza günü).
+- Veritabanı kurulum scriptleri bu repoya dahil edilmemiştir; SQL tarafı SSMS üzerinden yönetilmektedir.
 
 ### 2) Otomasyonu çalıştırma (C# / Visual Studio)
 
