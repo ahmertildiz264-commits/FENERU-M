@@ -31,6 +31,8 @@ namespace Final_Proje
             "sp_RaporKategoriSatis",
             "sp_RaporOdemeOzet",
             "sp_RaporImzaGunleri",
+            "sp_RaporKampanyaListesi",
+            "sp_RaporUrunYorumListesi",
             "sp_RaporEnPahaliUrun",
             "sp_RaporEnCokSatanMusteri",
             "sp_RaporStokAzalan"
@@ -142,6 +144,25 @@ namespace Final_Proje
                 new Field("Ucret", "Ücret (₺)", FieldKind.Decimal),
                 new Field("Aciklama", "Açıklama"));
 
+            SayfaEkle(tabs, "Kampanyalar", "sp_KampanyaListele", "sp_KampanyaEkle", "sp_KampanyaGuncelle", "sp_KampanyaSil", "KampanyaID",
+                new Field("KampanyaID", "Kampanya ID", FieldKind.Text, readOnly: true),
+                Combo("KategoriID", "Kategori", "sp_KategoriListele", "KategoriAdi", "KategoriID", true),
+                new Field("KampanyaAdi", "Kampanya Adı", required: true),
+                new Field("Aciklama", "Açıklama"),
+                new Field("IndirimOrani", "İndirim (%)", FieldKind.Decimal, true),
+                new Field("BaslangicTarihi", "Başlangıç (gg.aa.yyyy)", FieldKind.Date, true),
+                new Field("BitisTarihi", "Bitiş (gg.aa.yyyy)", FieldKind.Date, true),
+                new Field("AktifMi", "Aktif", FieldKind.Check));
+
+            SayfaEkle(tabs, "Ürün Yorumları", "sp_UrunYorumuListele", "sp_UrunYorumuEkle", "sp_UrunYorumuGuncelle", "sp_UrunYorumuSil", "YorumID",
+                new Field("YorumID", "Yorum ID", FieldKind.Text, readOnly: true),
+                Combo("UrunID", "Ürün", "sp_UrunListele", "UrunAdi", "UrunID", true),
+                Combo("MusteriID", "Müşteri", "sp_MusteriListele", "AdSoyad", "MusteriID", true),
+                new Field("Puan", "Puan (1-5)", FieldKind.Number, true),
+                new Field("YorumMetni", "Yorum"),
+                new Field("YorumTarihi", "Yorum Tarihi (gg.aa.yyyy)", FieldKind.Date),
+                new Field("Onaylandi", "Onaylı", FieldKind.Check));
+
             tabs.TabPages.Add(RaporSayfasi());
 
             foreach (TabPage sayfa in tabs.TabPages)
@@ -224,6 +245,7 @@ namespace Final_Proje
                 "Mağaza Özeti", "Ürün Listesi", "Sipariş Özeti", "Sipariş Detaylı",
                 "Müşteri Detay", "Personel Detay", "Müşteri Harcama Özeti",
                 "Kategori Satış Özeti", "Ödeme Özeti", "İmza Günleri",
+                "Kampanya Listesi", "Ürün Yorum Listesi",
                 "En Pahalı Ürün", "En Çok Ürün Alan Müşteri", "Stok Azalan Ürünler"
             });
             _raporCombo.SelectedIndex = 0;
